@@ -18,6 +18,7 @@ The first step to making our app is to choose [Preact](https://preactjs.com/) as
 Our `UnmountingComponent` is just a component with an obligatory `name` field.  To copy Reagent's state management model we also define an atom
 
 ```clojure
+;state.cljs
 (class ^:export Atom
        (fn constructor [value]
          (set! this.state value)
@@ -42,3 +43,5 @@ Our `UnmountingComponent` is just a component with an obligatory `name` field.  
        (fn swap [f & args]
          (this.reset (apply f this.state args))))
 ```
+
+The `Atom` class defines a `deref` method that tracks all `UnmountingComponent` instances referencing its state.  Then then the `Atom` state is `reset` to a new value all the `UnmountingComponent` instances will be updated.  In order to make our syntax prettier we augment these two classes with some macros.
