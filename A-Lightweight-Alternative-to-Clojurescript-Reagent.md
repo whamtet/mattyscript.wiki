@@ -44,4 +44,32 @@ Our `UnmountingComponent` is just a component with an obligatory `name` field.  
          (this.reset (apply f this.state args))))
 ```
 
-The `Atom` class defines a `deref` method that tracks all `UnmountingComponent` instances referencing its state.  Then then the `Atom` state is `reset` to a new value all the `UnmountingComponent` instances will be updated.  In order to make our syntax prettier we augment these two classes with some macros.
+The `Atom` class defines a `deref` method that tracks all `UnmountingComponent` instances referencing its state.  Then when the `Atom` state is `reset` to a new value all the `UnmountingComponent` instances will be updated.  
+
+In order to make our syntax prettier we augment these two classes with some macros.  `defcomponent` enables us to write `UnmountingComponent` subclasses that look like functions, while `invoke-component` is syntactic sugar for calling them like a function.  Here we replicate the `Reagent` Hello World example using our newly defined classes and macros
+
+```clojure
+(def click-count (Atom. 0))
+(def seconds-elapsed (Atom. 0))
+
+(expand
+  (defcomponent counting-component []
+    [:div
+     "The atom " [:code "click-count"] " has value: "
+     @click-count ". "
+     [:input {:type "button" :value "Click me!"
+              :onClick #(click-count.swap inc)}]]))
+
+(expand
+  (defcomponent timer-component []
+    [:div "Seconds Elapsed: " @seconds-elapsed]))
+
+(window.setInterval #(seconds-elapsed.swap inc) 1000)
+
+(expand
+  (defcomponent app []
+    [:div {}
+     [:h3 {} "Welcome to my little app"]
+     (expand (invoke-component counting-component "counter"))
+     (expand (invoke-component timer-component "timer"))]))
+```
