@@ -49,6 +49,7 @@ The `Atom` class defines a `deref` method that tracks all `UnmountingComponent` 
 In order to make our syntax prettier we augment these two classes with some macros.  `defcomponent` enables us to write `UnmountingComponent` subclasses that look like functions, while `invoke-component` is syntactic sugar for calling them like a function.  Here we replicate the `Reagent` Hello World example using our newly defined classes and macros
 
 ```clojure
+;core.cljs
 (def click-count (Atom. 0))
 (def seconds-elapsed (Atom. 0))
 
@@ -73,3 +74,5 @@ In order to make our syntax prettier we augment these two classes with some macr
      (expand (invoke-component counting-component "counter"))
      (expand (invoke-component timer-component "timer"))]))
 ```
+
+See the [full demo](https://github.com/whamtet/mattyscript-hello-world) for more details.
